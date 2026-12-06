@@ -1,0 +1,10 @@
+flowchart TD
+    D["Merged Detection"] --> K{"Mapped to Known E-Waste?"}
+    K -- "No" --> MAN["Needs manual verification"]
+    K -- "Yes" --> C1{"Confidence < 0.20?"}
+    C1 -- "Yes" --> MAN
+    C1 -- "No" --> A{"Both YOLO & Roboflow Agree?"}
+    A -- "Yes" --> MULTI["Verified by multiple models"]
+    A -- "No" --> C2{"Confidence < 0.35?"}
+    C2 -- "Yes" --> LOW["Low confidence"]
+    C2 -- "No" --> SINGLE["Detected by a single model"]

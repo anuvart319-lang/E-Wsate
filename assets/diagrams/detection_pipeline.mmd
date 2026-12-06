@@ -1,0 +1,14 @@
+flowchart TD
+    IMG["Input Image"] --> VAL["Image Validation"]
+    VAL --> YF["YOLO11n Full Inference"]
+    VAL --> YT["YOLO11n Tiled Inference"]
+    VAL --> RFF["Roboflow Full Inference"]
+    RFF --> DENSE["Dense Region Detection"]
+    DENSE --> RFA["Roboflow Adaptive Tiled Inference"]
+    YF --> NORM["BBox & Source Normalization"]
+    YT --> NORM
+    RFF --> NORM
+    RFA --> NORM
+    NORM --> MERGE["Class-Aware IoU Merging"]
+    MERGE --> VER["Verification & Classification"]
+    VER --> OUT["Annotated Image, Analytics, History & Reports"]
