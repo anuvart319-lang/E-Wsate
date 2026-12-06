@@ -1,0 +1,8 @@
+flowchart LR
+    U["User"] --> UP["Upload / Capture Image"]
+    UP --> CFG["Configure Thresholds & Models"]
+    CFG --> RUN["Run Detection"]
+    RUN --> RES["Inspect Visual & Table Results"]
+    RES --> REC["Review Recommendations & Safety Warnings"]
+    RES --> HIS["Browse SQLite History"]
+    RES --> EXP["Download CSV / PDF Reports"]

@@ -1,0 +1,14 @@
+flowchart LR
+    UI["Streamlit UI (app.py)"] --> SVC["DetectionService (services/)"]
+    UI --> REPO["HistoryRepository (database/)"]
+    UI --> AN["Analytics & Plotly (analytics/)"]
+    UI --> REP["CSV & PDF Reports (reporting/)"]
+    SVC --> VAL["Image Validators (utils/)"]
+    SVC --> PIPE["Detection Pipeline (detection/)"]
+    PIPE --> YOLO["YOLO11n (Full + Tiled)"]
+    PIPE --> RF["Roboflow API (Full + Adaptive)"]
+    PIPE --> MERGE["Class-Aware IoU Merger"]
+    MERGE --> VER["Verification & Classifier"]
+    VER --> DB["E-Waste Knowledge Base (recommendations/)"]
+    SVC --> REPO
+    REPO --> SQLITE[("SQLite DB")]
